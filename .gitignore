@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ML artifacts
+results/checkpoints/
+results/mlruns/
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.hdf5
+
+# Data (don't commit large files)
+data/raw/*.csv
+data/raw/*.tsv
+data/raw/*.gz
+data/processed/*.csv
+data/processed/*.tsv
+
+# Nextflow
+.nextflow/
+.nextflow.log*
+work/
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+tmp/
