@@ -1,0 +1,52 @@
+from setuptools import setup, find_packages
+
+setup(
+    name="cre-mutation-map",
+    version="0.1.0",
+    description="Regulatory Variant Effect Predictor using genomic foundation models",
+    author="Your Name",
+    author_email="your.email@example.com",
+    url="https://github.com/engkinandatama/cre-mutation-map",
+    packages=find_packages(),
+    python_requires=">=3.10",
+    install_requires=[
+        "torch>=2.1.0",
+        "transformers>=4.36.0",
+        "peft>=0.7.0",
+        "bitsandbytes>=0.41.0",
+        "accelerate>=0.25.0",
+        "mlflow>=2.9.0",
+        "shap>=0.44.0",
+        "captum>=0.7.0",
+        "pandas>=2.0.0",
+        "numpy>=1.24.0",
+        "scikit-learn>=1.3.0",
+        "scipy>=1.11.0",
+        "matplotlib>=3.7.0",
+        "seaborn>=0.12.0",
+        "plotly>=5.17.0",
+        "biopython>=1.81",
+        "hydra-core>=1.3.0",
+        "omegaconf>=2.3.0",
+    ],
+    extras_require={
+        "dev": [
+            "pytest>=7.4.0",
+            "black>=23.0.0",
+            "flake8>=6.0.0",
+            "isort>=5.12.0",
+            "jupyterlab>=4.0.0",
+        ],
+        "deployment": [
+            "huggingface-hub>=0.19.0",
+            "gradio>=4.0.0",
+        ],
+    },
+    classifiers=[
+        "Development Status :: 3 - Alpha",
+        "Intended Audience :: Science/Research",
+        "License :: OSI Approved :: MIT License",
+        "Programming Language :: Python :: 3.10",
+        "Topic :: Scientific/Engineering :: Bio-Informatics",
+    ],
+)
