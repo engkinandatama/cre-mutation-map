@@ -1,0 +1,36 @@
+# Base Docker image for CRE Mutation Map
+# This provides the core environment for data processing and baseline models
+
+FROM python:3.10-slim
+
+LABEL maintainer="your-email@example.com"
+LABEL description="Base environment for CRE Mutation Map project"
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    wget \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY requirements.txt .
+
+# Install Python dependencies (CPU-only versions)
+RUN pip install --no-cache-dir \
+    torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+COPY config/ ./config/
+
+# Set Python path
+ENV PYTHONPATH=/app:$PYTHONPATH
+
+# Default command
+CMD ["/bin/bash"]
