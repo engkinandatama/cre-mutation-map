@@ -12,8 +12,8 @@ mamba clean --all -y
 # Hapus pip cache
 pip cache purge
 
-# Hapus Hugging Face cache (model downloads)
-rm -rf ~/.cache/huggingface/hub/models--*
+# DO NOT run this. See the warning below.
+# rm -rf ~/.cache/huggingface/hub/models--*
 
 # Hapus temporary test files
 rm -rf results/test_run/
@@ -21,6 +21,31 @@ rm -rf results/test_nt/
 ```
 
 **Estimated savings:** ~2-3 GB
+
+> **Warning, added December 2026.** The HuggingFace cache line above is commented out
+> because it is wrong and destructive.
+>
+> `~/.cache/huggingface` is shared across every project and tool on the machine, not
+> owned by this one. When this project was archived the cache held 4.3 GB belonging to
+> two unrelated, actively installed tools, and **nothing** belonging to this project —
+> no DNABERT-2, no Nucleotide Transformer, because `trainer.py` never ran far enough to
+> download a model.
+>
+> Note also that the per-model directories can look nearly empty (a few MB of 76-byte
+> Xet pointer files) while the real weights sit in a shared, content-addressed
+> `hub/blobs/`. So deleting `models--*` may free almost nothing while still breaking the
+> tools that depend on those blobs.
+>
+> Before deleting anything under `~/.cache/huggingface`, list what is actually there and
+> find out what owns it:
+>
+> ```bash
+> du -sh ~/.cache/huggingface/hub/* | sort -h
+> ls ~/.cache/huggingface/hub | grep '^models--'
+> ```
+>
+> Clearing a cache entry is recoverable — it re-downloads — but it is still someone
+> else's bandwidth bill. Never clear it blind as part of archiving an unrelated project.
 
 ### 2. Docker Cleanup
 ```bash
@@ -103,7 +128,7 @@ File-file ini **JANGAN** dihapus:
 | hg38.fa | 3.1 GB | Archive |
 | Docker images | ~5-6 GB | Keep (1 final image) |
 | Conda cache | ~2 GB | Delete |
-| HuggingFace cache | ~1 GB | Delete |
+| HuggingFace cache | ~1 GB (was 4.3 GB) | **Keep** — shared, owned by other tools |
 | Results/checkpoints | Variable | Keep final only |
 | **Total recoverable** | **~5-8 GB** | |
 
