@@ -1,0 +1,40 @@
+# ENCODE dataset configuration
+# For training with DNase-seq data from K562 cell line
+
+dataset:
+  path: "data/raw/encode_k562.csv"
+  subset: 5000  # Start small for local testing
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  random_seed: 42
+
+model:
+  name: "Zhihan1996/DNABERT-2-117M"
+  max_length: 200  # Match sequence length from prepare_encode.py
+
+training:
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  epochs: 3
+  learning_rate: 3e-4
+  warmup_steps: 100
+  save_steps: 500
+  logging_steps: 50
+  gradient_checkpointing: true
+
+qlora:
+  enabled: true
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.1
+  target_modules: ["query", "value"]
+  quantization: 4bit
+
+mlflow:
+  experiment_name: "dnabert-encode-k562"
+  tracking_uri: "file:./results/mlruns"
+
+compute:
+  device: "cuda"
+  mixed_precision: "fp16"

@@ -1,0 +1,12 @@
+# Baseline experiment - logistic regression with k-mer features
+
+dataset:
+  subset: 1000
+
+model:
+  name: "baseline-kmer"
+  k: 6  # k-mer size
+
+training:
+  model_type: "logistic_regression"
+  max_iter: 1000

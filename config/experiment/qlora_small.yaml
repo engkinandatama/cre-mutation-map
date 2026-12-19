@@ -1,0 +1,12 @@
+# QLoRA experiment with small dataset for local testing
+
+dataset:
+  subset: 1000
+
+training:
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  epochs: 1
+
+qlora:
+  r: 4  # Smaller rank for faster testing
